@@ -1,0 +1,128 @@
+---
+const capabilities = [
+  {
+    stage: "01",
+    layer: "Acquisition",
+    title: "Search & Content",
+    description: "Turn search intent into useful, discoverable content.",
+    tools: [
+      { name: "Google Search Console", logo: "/images/logos/google-search-console.webp" },
+      { name: "Ahrefs", logo: "/images/logos/ahrefs.png" },
+      { name: "WordPress", logo: "/images/logos/wordpress.png" },
+      { name: "Shopify", logo: "/images/logos/shopify.png" }
+    ]
+  },
+  {
+    stage: "02",
+    layer: "Conversion",
+    title: "Website Journey & CRO",
+    description: "Improve landing pages and journeys that move visitors closer to action.",
+    tools: [
+      { name: "Elementor", logo: "/images/logos/elementor.png" },
+      { name: "Hotjar", logo: "/images/logos/hotjar.png" },
+      { name: "Google Analytics", logo: "/images/logos/google-analytics.png" },
+      { name: "WordPress", logo: "/images/logos/wordpress.png" },
+      { name: "HTML/CSS", fallback: true }
+    ]
+  },
+  {
+    stage: "03",
+    layer: "Retention",
+    title: "Lifecycle & CRM",
+    description: "Turn content and CRM data into relevant nurture touchpoints.",
+    tools: [
+      { name: "HubSpot", logo: "/images/logos/hubspot.png" },
+      { name: "LinkedIn", logo: "/images/logos/linkedin.png" },
+      { name: "Mailchimp", logo: "/images/logos/mailchimp.png" }
+    ]
+  },
+  {
+    stage: "04",
+    layer: "Execution",
+    title: "Automation & AI Workflows",
+    description: "Use AI and automation to research, repurpose, segment, and execute faster.",
+    tools: [
+      { name: "ChatGPT", logo: "/images/logos/chatgpt.webp" },
+      { name: "Claude Code", logo: "/images/logos/claude-code.png" },
+      { name: "Codex", logo: "/images/logos/codex.png" },
+      { name: "n8n", logo: "/images/logos/n8n.png" }
+    ]
+  }
+];
+
+const getToolClass = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+---
+
+<section id="capabilities" class="section-rule site-shell py-16 md:py-20">
+  <div class="skills-map-heading">
+    <p class="eyebrow">Skills</p>
+    <h2 class="serif mt-4 text-5xl font-bold leading-tight text-balance md:text-7xl">My Growth System</h2>
+  </div>
+
+  <div class="skills-system" data-skills-system aria-label="Growth marketing capability map">
+    <div class="skills-system-core-row">
+      <div class="skills-system-line" aria-hidden="true"></div>
+      <div class="skills-system-core">
+        <span>Growth Marketing</span>
+        <small class="skills-core-flow" aria-label="Acquisition to conversion to retention to execution">
+          <span>Acquisition</span>
+          <span>Conversion</span>
+          <span>Retention</span>
+          <span>Execution</span>
+        </small>
+      </div>
+    </div>
+
+    <div class="skills-system-grid">
+      {capabilities.map((capability) => (
+        <article class="skills-stage-card">
+          <div class="skills-stage-meta">
+            <span>{capability.stage}</span>
+            <span>{capability.layer}</span>
+          </div>
+          <h3>{capability.title}</h3>
+          <p>{capability.description}</p>
+          <div class="skills-logo-grid" aria-label={`${capability.title} tools`}>
+            {capability.tools.map((tool) => (
+              tool.fallback ? (
+                <div class={`skills-logo-tile skills-logo-fallback tool-${getToolClass(tool.name)}`} title={tool.name} tabindex="0">
+                  <span>{tool.name}</span>
+                </div>
+              ) : (
+                <div class={`skills-logo-tile tool-${getToolClass(tool.name)}`} title={tool.name} tabindex="0">
+                  <img src={tool.logo} alt={`${tool.name} logo`} loading="lazy" decoding="async" />
+                  <span>{tool.name}</span>
+                </div>
+              )
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const skillSystems = document.querySelectorAll("[data-skills-system]");
+
+  if (!("IntersectionObserver" in window)) {
+    skillSystems.forEach((system) => system.classList.add("is-visible"));
+  } else {
+    const skillsObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -18% 0px", threshold: 0.24 }
+    );
+
+    skillSystems.forEach((system) => skillsObserver.observe(system));
+  }
+</script>

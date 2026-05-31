@@ -1,0 +1,1293 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import MetricCard from "../../components/MetricCard.astro";
+import ProjectVisual from "../../components/ProjectVisual.astro";
+import { profile, projects } from "../../data/portfolio";
+import type { Project } from "../../data/portfolio";
+
+export function getStaticPaths() {
+  const paths = projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+
+  const websiteJourneyProject = projects.find((project) => project.slug === "odicci-website-journey-rebuild");
+
+  if (websiteJourneyProject) {
+    paths.push({
+      params: { slug: "odicci-website-journey" },
+      props: { project: websiteJourneyProject }
+    });
+  }
+
+  return paths;
+}
+
+const { project } = Astro.props as { project: Project };
+const currentSlug = Astro.params.slug;
+const projectIndex = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = projects[(projectIndex + 1) % projects.length];
+const seoContentProject = projects.find((item) => item.slug === "odicci-seo-content-engine");
+const emailNextProject = seoContentProject ?? nextProject;
+const isOdicciSeoProject = project.slug === "odicci-seo-content-engine";
+const isOdicciWebsiteJourneyProject =
+  project.slug === "odicci-website-journey-rebuild" || currentSlug === "odicci-website-journey";
+const isOdicciEmailProject = project.slug === "odicci-email-repurposing-system";
+
+const seoProofMetrics = [
+  { value: "60+", label: "SEO articles published" },
+  { value: "+94.2%", label: "Impressions YoY growth" },
+  { value: "+89.2%", label: "Clicks YoY growth" },
+  { value: "39.3 → 11.8", label: "average position improvement" }
+];
+
+const transformationBefore = [
+  {
+    title: "No mature SEO foundation",
+    body: "Years of limited SEO investment meant the site had weak topical authority."
+  },
+  {
+    title: "Content hygiene gaps",
+    body: "Metadata, SEO titles, image optimisation, and publishing standards were inconsistent and SEO-unfriendly."
+  },
+  {
+    title: "No clear content map",
+    body: "There was no topic cluster structure or prioritisation logic guiding what to publish first."
+  }
+];
+
+const transformationAfter = [
+  {
+    title: "Structured topic clusters",
+    body: "Content was grouped around buyer intent, product relevance, and search demand."
+  },
+  {
+    title: "Clearer content architecture",
+    body: "The blog became part of a more intentional search-led content system."
+  },
+  {
+    title: "Stronger organic visibility",
+    body: "Impressions, clicks, and ranking quality improved after the SEO foundation was rebuilt."
+  }
+];
+
+const workflowOwnership = [
+  {
+    title: "Research and prioritisation",
+    body: "Used ICP thinking, Ahrefs, and SERP review to identify realistic SEO opportunities with commercial relevance."
+  },
+  {
+    title: "Content production and publishing",
+    body: "Planned, drafted, edited, and published SEO articles in WordPress with AI support and human quality control."
+  },
+  {
+    title: "Measurement and iteration",
+    body: "Tracked performance in GSC, GA4, and Ahrefs to refine future content and optimisation priorities."
+  }
+];
+
+const strategyCards = [
+  {
+    title: "Audience intent first",
+    body: "I started with the questions potential buyers were already searching for, not just keywords with volume."
+  },
+  {
+    title: "Commercial relevance over random traffic",
+    body: "I prioritised topics that aligned search demand with Odicci’s product, category, and funnel opportunities."
+  },
+  {
+    title: "Clusters, not isolated articles",
+    body: "I grouped topics into connected clusters so content could build authority, improve discovery, and strengthen website journeys."
+  }
+];
+
+const resultHighlights = [
+  "Visibility became more scalable",
+  "Ranking quality improved",
+  "SEO supported future demand capture"
+];
+
+const proofCards = [
+  {
+    title: "SEO strategy from zero",
+    body: "Built the foundation for a search-led acquisition channel."
+  },
+  {
+    title: "Topic cluster planning",
+    body: "Connected ICP needs, search intent, and product relevance."
+  },
+  {
+    title: "AI-assisted execution",
+    body: "Used AI to move faster while keeping human judgment in control."
+  },
+  {
+    title: "Performance-led optimisation",
+    body: "Tracked visibility, clicks, rankings, and growth opportunities."
+  }
+];
+
+const websiteJourneyMetrics = [
+  { value: "20+", label: "new journey pages" },
+  { value: "1.67 → 2.81", label: "views per active user" },
+  { value: "2x", label: "Book a Demo YoY growth" }
+];
+
+const emailHeroMetrics = [
+  { value: "51.16%", label: "Best Open Rate" },
+  { value: "27.27%", label: "Best Click Rate" },
+  { value: "75%", label: "Faster Email Production" }
+];
+
+const emailChallengePoints = [
+  "CRM contacts could be activated more consistently.",
+  "Valuable SEO content needed stronger distribution beyond search.",
+  "Manual email production was hard to scale alongside other growth work."
+];
+
+const emailRoleSegments = [
+  {
+    title: "Marketing",
+    focus: "Campaign ideas, seasonal activation, engagement"
+  },
+  {
+    title: "Digital & Ecommerce",
+    focus: "Conversion friction, product discovery, onsite engagement"
+  },
+  {
+    title: "CRM & Loyalty",
+    focus: "Retention, CLV, repeat engagement, zero-party data"
+  },
+  {
+    title: "Shopify Users",
+    focus: "Store engagement, Shopify apps, no-code interactive campaigns"
+  }
+];
+
+const emailIndustrySegments = [
+  {
+    title: "Beauty",
+    focus: "Product discovery, loyalty, CRM personalisation"
+  },
+  {
+    title: "Fashion",
+    focus: "Seasonal launches, campaign engagement, repeat visits"
+  },
+  {
+    title: "Retail",
+    focus: "Promotions, rewards, shopper activation"
+  },
+  {
+    title: "Food & Beverage",
+    focus: "Gamified sampling, promotional campaigns, purchase intent"
+  },
+  {
+    title: "Travel & Hospitality",
+    focus: "Booking engagement, destination discovery, loyalty moments"
+  }
+];
+
+const emailSegmentationGroups = [
+  {
+    id: "role",
+    label: "By role",
+    segments: emailRoleSegments
+  },
+  {
+    id: "industry",
+    label: "By industry",
+    segments: emailIndustrySegments
+  }
+];
+
+const emailCampaignBriefFields = [
+  {
+    label: "Target segment",
+    value: "CRM & Loyalty / Ecommerce"
+  },
+  {
+    label: "Buyer pain point",
+    value: "Increasing repeat engagement and customer lifetime value"
+  },
+  {
+    label: "Email angle",
+    value: "Give customers more reasons to come back through gamified experiences"
+  },
+  {
+    label: "Primary CTA",
+    value: "Read the CLV guide"
+  },
+  {
+    label: "Secondary CTA",
+    value: "Save my seat / Book a Demo / Explore Platform"
+  }
+];
+
+const emailProofCards = [
+  {
+    title: "Lifecycle CRM strategy",
+    body: "Turned CRM contacts, SEO content, and customer stories into a targeted nurture system."
+  },
+  {
+    title: "Behaviour-triggered nurture workflows",
+    body: "Set up email sequences based on prospect engagement with specific blog topics and customer success stories."
+  },
+  {
+    title: "Segmentation-led campaign planning",
+    body: "Matched buyer roles, industry context, pain points, and CTA direction to improve message relevance."
+  },
+  {
+    title: "AI automation workflow",
+    body: "Used n8n, AI agents, and HubSpot workflows to create, review, schedule, and measure campaigns."
+  }
+];
+
+const journeyChallengePoints = [
+  "SEO content was bringing in traffic, but there was no clear path from blog discovery to product education.",
+  "Key website pages were outdated, fragmented, or missing altogether.",
+  "The CTA journey was too weak to guide users from interest to action.",
+  "There was no dedicated designer or engineer to support a full traditional rebuild."
+];
+
+const websiteJourneyImageBase = "/images/projects/odicci-website-journey";
+
+const executionSteps = [
+  {
+    title: "Diagnose the journey",
+    body: "Reviewed GA4 paths, Hotjar signals, competitor sites, and the old website structure to identify missing pages and weak conversion paths.",
+    visualTitle: "Recreated diagnosis board",
+    visualDescription: "A recreated board showing GA4 path insights, Hotjar observations, and competitor gap notes. Do not use raw internal screenshots.",
+    dimensions: "760 × 460 desktop",
+    image: `${websiteJourneyImageBase}/odicci-web-execution-1.png`,
+    alt: "Recreated diagnosis board showing website journey gaps, user behaviour signals, and competitor observations."
+  },
+  {
+    title: "Map the architecture",
+    body: "Mapped the new site structure around product education, game exploration, industry relevance, customer proof, and demo intent.",
+    visualTitle: "Website architecture tree",
+    visualDescription: "A tree or flow map showing the planned information architecture.",
+    dimensions: "760 × 460 desktop",
+    image: `${websiteJourneyImageBase}/odicci-web-execution-2.png`,
+    alt: "Website architecture map showing how product education, game exploration, proof, and demo intent connect."
+  },
+  {
+    title: "Wireframe the pages",
+    body: "Outlined page sections, content hierarchy, and design references before building, so each page had a clear role in the journey.",
+    visualTitle: "Wireframe and page structure mockup",
+    visualDescription: "A visual showing wireframes or page skeletons for key landing pages.",
+    dimensions: "760 × 460 desktop",
+    image: `${websiteJourneyImageBase}/odicci-web-execution-3.png`,
+    alt: "Wireframe and page structure mockup showing section planning for key website pages."
+  },
+  {
+    title: "Build with AI-assisted coding",
+    body: "Used Claude code, Codex, HTML, CSS, and JavaScript to create page sections faster.",
+    visualTitle: "AI-assisted build workspace",
+    visualDescription: "A stylised workspace showing code editor, AI prompt, and page preview. Avoid exposing private code or internal data.",
+    dimensions: "760 × 460 desktop",
+    image: `${websiteJourneyImageBase}/odicci-web-execution-4.png`,
+    alt: "AI-assisted build workspace showing code, prompts, and page preview for faster website section creation."
+  },
+  {
+    title: "Launch and measure",
+    body: "Published the pages in Elementor, then reviewed GA4 and Hotjar signals to understand how visitors navigated the new journey.",
+    visualTitle: "Launch and measurement view",
+    visualDescription: "A simplified visual showing WordPress, Elementor, GTM, and GA4 as part of the launch and tracking workflow.",
+    dimensions: "760 × 460 desktop",
+    image: `${websiteJourneyImageBase}/odicci-web-execution-5.png`,
+    alt: "Launch and measurement view showing Elementor publishing and post-launch measurement through GA4 and Hotjar."
+  }
+];
+
+const journeyTransformationGroups = [
+  {
+    title: "Homepage",
+    type: "comparison",
+    ctaUrl: "https://odicci.com/",
+    blocks: [
+      {
+        label: "Hero repositioning",
+        before: "Before hero section",
+        after: "After hero section",
+        beforeImage: `${websiteJourneyImageBase}/home-hero-before.png`,
+        afterImage: `${websiteJourneyImageBase}/home-hero-after.png`,
+        changed: "Refocused the homepage hero from a broad message into a clearer gamification platform proposition, with stronger product context and a more direct path to action."
+      },
+      {
+        label: "Product education layer",
+        before: "Before value explanation section",
+        after: "After product education section",
+        beforeImage: `${websiteJourneyImageBase}/home-service-before.png`,
+        afterImage: `${websiteJourneyImageBase}/home-service-after.png`,
+        changed: "Rebuilt the homepage product education section to better explain what Odicci helps brands launch, making the offer more structured, more visual, and easier to understand."
+      },
+      {
+        label: "Proof and conversion path",
+        before: "Before proof or CTA section",
+        after: "After proof and CTA section",
+        beforeImage: `${websiteJourneyImageBase}/home-steps-before.png`,
+        afterImage: `${websiteJourneyImageBase}/home-steps-after.png`,
+        changed: "Refined a more general feature section into a clearer \"how it works\" journey, helping visitors understand the platform more quickly and move closer to evaluation and action."
+      }
+    ]
+  },
+  {
+    title: "Gamification Platform",
+    type: "comparison",
+    ctaUrl: "https://odicci.com/gamification-marketing-platform/",
+    blocks: [
+      {
+        label: "Hero Section",
+        before: "Before platform hero section",
+        after: "After platform hero section",
+        beforeImage: `${websiteJourneyImageBase}/platform-hero-before.png`,
+        afterImage: `${websiteJourneyImageBase}/platform-hero-after.png`,
+        changed: "Reframed the hero from a generic engagement message into a clearer proposition for the gamification platform, helping visitors move towards a more relevant next step."
+      },
+      {
+        label: "Platform Intro",
+        before: "Before platform intro section",
+        after: "After platform intro section",
+        beforeImage: `${websiteJourneyImageBase}/platform-intro-before.png`,
+        afterImage: `${websiteJourneyImageBase}/platform-intro-after.png`,
+        changed: "Rebuilt a generic, BoFu-heavy service section into a clearer product education layer that explains what Odicci does and how the platform works."
+      },
+      {
+        label: "Game Library Entry Point",
+        before: "No previous section",
+        after: "After Game Library entry point",
+        afterImage: `${websiteJourneyImageBase}/platform-game-library.png`,
+        changed: "Added a direct route into the Game Library so visitors could explore campaign mechanics instead of staying on a broad platform page."
+      },
+      {
+        label: "30-Day Launch Plan",
+        before: "No previous section",
+        after: "After 30-day launch plan section",
+        afterImage: `${websiteJourneyImageBase}/platform-30-days-plan.png`,
+        changed: "Added a practical 30-day launch plan to reduce adoption uncertainty and demonstrate how a brand could move from consultation to its first live gamified campaign."
+      }
+    ]
+  },
+  {
+    title: "Case Study Collection",
+    type: "comparison",
+    ctaUrl: "https://odicci.com/customer-success-stories/",
+    blocks: [
+      {
+        label: "Hero Section",
+        before: "Before case study hero section",
+        after: "After case study hero section",
+        beforeImage: `${websiteJourneyImageBase}/case-study-hero-before.png`,
+        afterImage: `${websiteJourneyImageBase}/case-study-hero-after.png`,
+        changed: "Turned the case study hero into a proof-led entry point with clearer messaging, stronger brand credibility, and a sharper CTA."
+      },
+      {
+        label: "Collection Section",
+        before: "Before case study collection section",
+        after: "After case study collection section",
+        beforeImage: `${websiteJourneyImageBase}/case-study-collection-before.png`,
+        afterImage: `${websiteJourneyImageBase}/case-study-collection-after.png`,
+        changed: "Turned simple logo cards into outcome-led case studies that made brand examples and campaign results easier to evaluate."
+      }
+    ]
+  },
+  {
+    title: "Industry Pages",
+    type: "newLayer",
+    label: "New website layer",
+    left: "Industry collection page",
+    right: "Single industry detail page example",
+    collectionUrl: "https://odicci.com/industry/",
+    detailUrl: "https://odicci.com/industry/beauty/",
+    collectionImages: [
+      `${websiteJourneyImageBase}/industry-collection-1.png`,
+      `${websiteJourneyImageBase}/industry-collection-2.png`
+    ],
+    detailImages: [
+      `${websiteJourneyImageBase}/industry-beauty-page-1.png`,
+      `${websiteJourneyImageBase}/industry-beauty-page-2.png`
+    ],
+    changed: "Created a new industry-specific journey to help visitors find relevant use cases faster.",
+    mattered: "Added a clearer route from broad product interest to industry-specific discovery and demo intent."
+  }
+];
+
+const journeyResultBlocks = [
+  {
+    title: "Deeper exploration",
+    metric: "1.67 → 2.81",
+    meaning: "Visitors explored more pages after the journey became clearer."
+  },
+  {
+    title: "Stronger engagement",
+    metric: "+68.3%",
+    meaning: "Deeper page exploration increased after the rebuild."
+  },
+  {
+    title: "Demo intent supported",
+    metric: "2x",
+    meaning: "The improved journey supported stronger demo intent during the post-rebuild period."
+  },
+  {
+    title: "System shipped",
+    metric: "20+ pages",
+    meaning: "Product, industry, proof, and exploration pages were rebuilt into a clearer website system."
+  }
+];
+
+const journeyProofBlocks = [
+  {
+    title: "Website journey diagnosis",
+    body: "Used behaviour signals and UX review to identify where traffic was leaking or getting stuck."
+  },
+  {
+    title: "Full-funnel architecture",
+    body: "Mapped a clearer path from awareness to product education, proof, and demo intent."
+  },
+  {
+    title: "AI-assisted web execution",
+    body: "Used AI-assisted coding and WordPress implementation to ship pages in a lean environment."
+  },
+  {
+    title: "CRO and measurement thinking",
+    body: "Connected page structure, CTA paths, and behavioural metrics to growth outcomes."
+  }
+];
+---
+
+<Layout title={`${project.title} - ${profile.name} Growth Marketing Portfolio`} description={project.subtitle}>
+  {isOdicciSeoProject ? (
+    <>
+      <section class="seo-case-hero seo-case-hero-simple site-shell">
+        <div>
+          <a class="button-secondary mb-8" href="/#projects">← Back to projects</a>
+          <p class="eyebrow seo-hero-eyebrow">B2B SaaS SEO</p>
+          <h1 class="serif mt-4 text-5xl font-bold leading-[1.04] text-balance md:text-7xl">
+            Building Odicci’s First SEO Content Engine from Scratch
+          </h1>
+          <p class="seo-hero-subtitle mt-6 text-lg leading-8 text-[color:var(--muted)] md:text-xl">
+            How I independently planned, wrote, published, and optimised 60+ SEO articles to build a stronger search-led acquisition foundation for a B2B SaaS gamification platform.
+          </p>
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <div class="seo-proof-grid">
+          {seoProofMetrics.map((metric) => (
+            <article class="seo-proof-card">
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <div class="seo-transformation-intro">
+          <p class="eyebrow">Challenge</p>
+          <h2 class="seo-section-title serif">Turning scattered content into an SEO system</h2>
+          <p>
+            Before this project, Odicci had blog content but lacked a structured SEO system. My challenge was to rebuild the foundation: content architecture, keyword priorities, and topic clusters to support organic growth.
+          </p>
+        </div>
+        <div class="seo-transformation-panel">
+          <article class="seo-transformation-card">
+            <p class="seo-transformation-label">Before</p>
+            <h3>Weak SEO foundation</h3>
+            <ol>
+              {transformationBefore.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span>{item.body}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+
+          <article class="seo-transformation-card seo-transformation-card-after">
+            <p class="seo-transformation-label">After</p>
+            <h3>Search-led content system</h3>
+            <ol>
+              {transformationAfter.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span>{item.body}</span>
+                </li>
+              ))}
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <p class="eyebrow">Strategy</p>
+        <h2 class="seo-section-title serif">How I designed a new SEO system</h2>
+        <div class="seo-image-panel seo-image-panel-wide seo-image-panel-system" aria-label="Odicci SEO Content System visual">
+          <img
+            src="/images/projects/seo_content_system_diagram.png"
+            alt="Odicci SEO content system visual showing how keyword opportunities were grouped into a structured acquisition system."
+          />
+        </div>
+        <div class="seo-support-grid">
+          {strategyCards.map((card, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <p class="eyebrow">Workflow</p>
+        <h2 class="seo-section-title serif">The workflow I owned</h2>
+        <div class="seo-image-panel seo-image-panel-workflow" aria-label="Odicci SEO Process visual">
+          <img
+            src="/images/projects/odicci-seo-process.png"
+            alt="Odicci SEO process visual showing the workflow from research and SERP analysis through briefing, editing, publishing, and performance tracking."
+          />
+        </div>
+        <div class="seo-ownership-grid">
+          {workflowOwnership.map((item, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <p class="eyebrow">Results</p>
+        <h2 class="seo-section-title serif">What the SEO system changed</h2>
+        <p class="seo-result-intro">
+          After rebuilding the SEO foundation, the blog began to show steadier growth in visibility, clicks, and ranking quality.
+        </p>
+        <div class="seo-image-panel seo-image-panel-result" aria-label="Odicci SEO traffic growth result visual">
+          <img
+            src="/images/projects/odicci-seo-traffic-growth-result.png"
+            alt="Odicci SEO traffic growth result visual showing increases in impressions, clicks, and average position improvement."
+          />
+        </div>
+        <div class="seo-impact-line">
+          {resultHighlights.map((item) => (
+            <article>
+              <h3>{item}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="seo-case-section site-shell">
+        <p class="eyebrow">Proof</p>
+        <h2 class="seo-section-title seo-proof-title serif">What this project proves</h2>
+        <div class="seo-proof-card-grid">
+          {proofCards.map((item, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section-rule site-shell py-14">
+        <div class="seo-next-project">
+          <div>
+            <p class="eyebrow">Next project</p>
+            <h2 class="serif mt-3 text-3xl font-bold">Odicci Website Journey</h2>
+          </div>
+          <a class="button-primary" href="/projects/odicci-website-journey-rebuild">Read next case study →</a>
+        </div>
+      </section>
+    </>
+  ) : isOdicciWebsiteJourneyProject ? (
+    <>
+      <section class="journey-case-hero site-shell">
+        <a class="button-secondary mb-8" href="/#projects">← Back to projects</a>
+        <p class="eyebrow journey-hero-eyebrow">Website Growth and CRO</p>
+        <h1 class="serif mt-4 text-5xl font-bold leading-[1.04] text-balance md:text-7xl">
+          From Traffic to Demo Intent: Rebuilding Odicci’s Website Journey
+        </h1>
+        <p class="journey-hero-subtitle mt-6 text-lg leading-8 text-[color:var(--muted)] md:text-xl">
+          How I redesigned Odicci’s website architecture, product pages, and CTA journey to turn growing SEO traffic into deeper product exploration and stronger demo intent.
+        </p>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <div class="journey-proof-row">
+          {websiteJourneyMetrics.map((metric) => (
+            <article class="journey-proof-card">
+              <strong>{metric.value}</strong>
+              <span>{metric.label}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <div class="journey-section-intro journey-challenge-intro">
+          <p class="eyebrow">Challenge</p>
+          <h2 class="journey-section-title serif">Traffic was growing, but the journey was broken</h2>
+          <p>
+            SEO was starting to bring more visitors to Odicci, but the website was not set up to turn that attention into product understanding or demo intent. I could see that even if traffic kept growing, the old site structure would limit the impact of that growth.
+          </p>
+        </div>
+        <ul class="journey-challenge-list">
+          {journeyChallengePoints.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="journey-challenge-closing">
+          That is why I decided the website architecture needed to be rebuilt.
+        </p>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <div class="journey-section-intro">
+          <p class="eyebrow">Strategy</p>
+          <h2 class="journey-section-title serif">How I mapped the new website journey</h2>
+          <p>
+            I treated the website as a full-funnel journey. The goal was to connect awareness, product education, proof, and demo intent into a clearer path. This is how I mapped, built, and iterated that journey:
+          </p>
+        </div>
+        <div class="journey-flow-image" aria-label="Odicci website rebuild flow diagram">
+          <img
+            src={`${websiteJourneyImageBase}/odicci-website-rebuild-flow.png`}
+            alt="Odicci website rebuild flow showing the journey from diagnosis and architecture mapping through page building, launch, and iteration."
+          />
+        </div>
+      </section>
+
+      <section class="journey-execution-section site-shell" data-journey-execution>
+        <div class="journey-execution-sticky">
+          <div class="journey-section-intro journey-execution-heading">
+            <p class="eyebrow">Execution</p>
+            <h2 class="journey-section-title serif">How I planned, designed, and shipped it</h2>
+          </div>
+          <div class="journey-execution">
+            <div class="journey-execution-copy" aria-label="Execution steps">
+              <div class="journey-current-step" aria-live="polite">
+                {executionSteps.map((step, index) => (
+                  <article
+                    class:list={["journey-current-panel", index === 0 && "is-active"]}
+                    data-journey-step-copy={index}
+                    aria-hidden={index === 0 ? "false" : "true"}
+                  >
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </article>
+                ))}
+              </div>
+              <div class="journey-step-index" aria-label="Execution progress">
+                {executionSteps.map((step, index) => (
+                  <article class:list={["journey-step-nav", index === 0 && "is-active"]} data-journey-step={index}>
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <strong>{step.title}</strong>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div class="journey-execution-visuals">
+              <div class="journey-visual-frame" aria-live="polite">
+                {executionSteps.map((step, index) => (
+                <div
+                  class:list={["journey-step-visual", step.image && "has-image", index === 0 && "is-active"]}
+                  data-journey-visual={index}
+                  role="img"
+                  aria-hidden={index === 0 ? "false" : "true"}
+                  aria-label={step.image ? step.alt : `Placeholder for ${step.visualTitle}`}
+                >
+                  {step.image ? (
+                    <img src={step.image} alt={step.alt} loading={index === 0 ? "eager" : "lazy"} />
+                  ) : (
+                    <>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{step.visualTitle}</p>
+                      <small>{step.visualDescription}</small>
+                      <em>{step.dimensions}</em>
+                    </>
+                  )}
+                </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="journey-execution-triggers" aria-hidden="true">
+          {executionSteps.map((_, index) => (
+            <div data-journey-step-trigger={index}></div>
+          ))}
+        </div>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <div class="journey-section-intro">
+          <p class="eyebrow">Transformation</p>
+          <h2 class="journey-section-title serif">What I rebuilt across the journey</h2>
+        </div>
+        <div class="journey-transformation-showcase" data-journey-transformation>
+          <div class="journey-transformation-tabs" role="tablist" aria-label="Website transformation groups">
+            {journeyTransformationGroups.map((group, index) => (
+              <button
+                type="button"
+                role="tab"
+                id={`journey-transform-tab-${index}`}
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls={`journey-transform-panel-${index}`}
+                class:list={["journey-transform-tab", index === 0 && "is-active"]}
+                data-transform-tab={index}
+              >
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {group.title}
+              </button>
+            ))}
+          </div>
+
+          <div class="journey-transformation-panels">
+            {journeyTransformationGroups.map((group, groupIndex) => (
+              <article
+                id={`journey-transform-panel-${groupIndex}`}
+                class:list={["journey-transform-panel", group.type === "newLayer" && "journey-transform-panel-new", groupIndex === 0 && "is-active"]}
+                role="tabpanel"
+                aria-labelledby={`journey-transform-tab-${groupIndex}`}
+                data-transform-panel={groupIndex}
+                hidden={groupIndex !== 0}
+              >
+                <div class="journey-transform-panel-heading">
+                  <div>
+                    <span>{String(groupIndex + 1).padStart(2, "0")}</span>
+                    <h3>{group.title}</h3>
+                  </div>
+                  {group.type === "comparison" && (
+                    <a href={group.ctaUrl} target="_blank" rel="noreferrer">View live page</a>
+                  )}
+                </div>
+
+                {group.type === "comparison" && (
+                  <div class="journey-transform-blocks">
+                    {group.blocks.map((block) => (
+                      <section class="journey-transform-block">
+                        <div class="journey-transform-block-copy">
+                          <span>{block.label}</span>
+                          <p>{block.changed}</p>
+                        </div>
+                        <div class="journey-transform-pair">
+                          <div class="journey-transform-media-card">
+                            <div class="journey-transform-media-label">
+                              <span>Before</span>
+                            </div>
+                            <div class:list={["journey-transform-frame", "journey-transform-frame-before", block.beforeImage && "has-image"]} role="img" aria-label={block.before}>
+                              {block.beforeImage ? (
+                                <img src={block.beforeImage} alt={block.before} loading="lazy" />
+                              ) : (
+                                <strong>{block.before}</strong>
+                              )}
+                            </div>
+                          </div>
+                          <div class="journey-transform-media-card journey-transform-media-card-after">
+                            <div class="journey-transform-media-label">
+                              <span>After</span>
+                            </div>
+                            <div class:list={["journey-transform-frame", "journey-transform-frame-after", block.afterImage && "has-image"]} role="img" aria-label={block.after}>
+                              {block.afterImage ? (
+                                <img src={block.afterImage} alt={block.after} loading="lazy" />
+                              ) : (
+                                <strong>{block.after}</strong>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                )}
+
+                {group.type === "newLayer" && (
+                  <div class="journey-new-layer-showcase">
+                    <div class="journey-new-layer-visuals">
+                      <div class="journey-new-layer-media-column">
+                        <div class="journey-transform-media-label">
+                          <span>Collection</span>
+                          <small>{group.left}</small>
+                        </div>
+                        <div class="journey-new-layer-image-stack">
+                          {group.collectionImages.map((image, index) => (
+                            <div class="journey-transform-frame has-image" role="img" aria-label={`${group.left} screenshot ${index + 1}`}>
+                              <img src={image} alt={`${group.left} screenshot ${index + 1}`} loading="lazy" />
+                            </div>
+                          ))}
+                        </div>
+                        <a class="journey-new-layer-visual-link" href={group.collectionUrl} target="_blank" rel="noreferrer">View collection page →</a>
+                      </div>
+                      <div class="journey-new-layer-media-column">
+                        <div class="journey-transform-media-label">
+                          <span>Single page</span>
+                          <small>{group.right}</small>
+                        </div>
+                        <div class="journey-new-layer-image-stack">
+                          {group.detailImages.map((image, index) => (
+                            <div class="journey-transform-frame journey-transform-frame-after has-image" role="img" aria-label={`${group.right} screenshot ${index + 1}`}>
+                              <img src={image} alt={`${group.right} screenshot ${index + 1}`} loading="lazy" />
+                            </div>
+                          ))}
+                        </div>
+                        <a class="journey-new-layer-visual-link" href={group.detailUrl} target="_blank" rel="noreferrer">View beauty page →</a>
+                      </div>
+                    </div>
+                    <div class="journey-new-layer-copy">
+                      <span>{group.label}</span>
+                      <p><strong>What changed:</strong> {group.changed}</p>
+                      <p><strong>Why it mattered:</strong> {group.mattered}</p>
+                    </div>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <div class="journey-section-intro">
+          <p class="eyebrow">Results</p>
+          <h2 class="journey-section-title serif">What changed after the rebuild</h2>
+          <p>
+            The rebuilt journey helped users explore more deeply and gave growing SEO traffic clearer paths into product education, proof, and demo intent.
+          </p>
+        </div>
+        <div class="journey-result-grid">
+          {journeyResultBlocks.map((item) => (
+            <article>
+              <p>{item.title}</p>
+              <strong>{item.metric}</strong>
+              <span>{item.meaning}</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="journey-case-section site-shell">
+        <p class="eyebrow">Proof</p>
+        <h2 class="journey-section-title journey-proof-title serif">What this project proves</h2>
+        <div class="journey-proof-grid">
+          {journeyProofBlocks.map((item, index) => (
+            <article>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="section-rule site-shell py-14">
+        <div class="seo-next-project">
+          <div>
+            <p class="eyebrow">Next project</p>
+            <h2 class="serif mt-3 text-3xl font-bold">Odicci Email Automation</h2>
+          </div>
+          <a class="button-primary" href="/projects/odicci-email-repurposing-system">Read next case study →</a>
+        </div>
+      </section>
+      <script is:inline>
+        (() => {
+          const execution = document.querySelector("[data-journey-execution]");
+          if (!execution) return;
+
+          const steps = Array.from(execution.querySelectorAll("[data-journey-step]"));
+          const stepCopies = Array.from(execution.querySelectorAll("[data-journey-step-copy]"));
+          const triggers = Array.from(execution.querySelectorAll("[data-journey-step-trigger]"));
+          const visuals = Array.from(execution.querySelectorAll("[data-journey-visual]"));
+
+          const setActiveStep = (activeIndex) => {
+            steps.forEach((step, index) => {
+              step.classList.toggle("is-active", index === activeIndex);
+            });
+
+            stepCopies.forEach((copy, index) => {
+              const isActive = index === activeIndex;
+              copy.classList.toggle("is-active", isActive);
+              copy.setAttribute("aria-hidden", isActive ? "false" : "true");
+            });
+
+            visuals.forEach((visual, index) => {
+              const isActive = index === activeIndex;
+              visual.classList.toggle("is-active", isActive);
+              visual.setAttribute("aria-hidden", isActive ? "false" : "true");
+            });
+          };
+
+          setActiveStep(0);
+
+          if ("IntersectionObserver" in window && triggers.length) {
+            const observer = new IntersectionObserver(
+              (entries) => {
+                const visibleEntries = entries
+                  .filter((entry) => entry.isIntersecting)
+                  .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+                if (!visibleEntries.length) return;
+
+                const index = Number(visibleEntries[0].target.getAttribute("data-journey-step-trigger"));
+                if (!Number.isNaN(index)) setActiveStep(index);
+              },
+              {
+                rootMargin: "-44% 0px -44% 0px",
+                threshold: [0.01, 0.2, 0.5]
+              }
+            );
+
+            triggers.forEach((trigger) => observer.observe(trigger));
+          }
+
+          const transformation = document.querySelector("[data-journey-transformation]");
+          if (!transformation) return;
+
+          const tabButtons = Array.from(transformation.querySelectorAll("[data-transform-tab]"));
+          const panels = Array.from(transformation.querySelectorAll("[data-transform-panel]"));
+
+          const setActivePanel = (activeIndex) => {
+            tabButtons.forEach((button, index) => {
+              const isActive = index === activeIndex;
+              button.classList.toggle("is-active", isActive);
+              button.setAttribute("aria-selected", isActive ? "true" : "false");
+            });
+
+            panels.forEach((panel, index) => {
+              const isActive = index === activeIndex;
+              panel.classList.toggle("is-active", isActive);
+              panel.hidden = !isActive;
+            });
+          };
+
+          tabButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+              const index = Number(button.getAttribute("data-transform-tab"));
+              if (!Number.isNaN(index)) setActivePanel(index);
+            });
+          });
+        })();
+      </script>
+    </>
+  ) : (
+    <>
+  <section class:list={[
+    isOdicciEmailProject
+      ? "seo-case-hero seo-case-hero-simple site-shell"
+      : "site-shell grid gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-start"
+  ]}>
+    <div>
+      <a class="button-secondary mb-8" href="/#projects">← Back to projects</a>
+      <p class="eyebrow">{project.eyebrow}</p>
+      <h1 class="serif mt-4 text-5xl font-bold leading-[1.04] text-balance md:text-7xl">{project.title}</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-8 text-[color:var(--muted)] md:text-xl">{project.subtitle}</p>
+    </div>
+    {!isOdicciEmailProject && (
+      <div class="lg:sticky lg:top-24">
+        <ProjectVisual project={project} />
+      </div>
+    )}
+  </section>
+
+  <section class:list={[
+    "site-shell grid gap-4 pb-14 sm:grid-cols-2",
+    isOdicciEmailProject ? "lg:grid-cols-3" : "lg:grid-cols-4"
+  ]}>
+    {(isOdicciEmailProject ? emailHeroMetrics : project.metrics).map((metric) => (
+      <MetricCard value={metric.value} label={metric.label} />
+    ))}
+  </section>
+
+  {isOdicciEmailProject && (
+    <section class="email-case-section site-shell">
+      <div class="email-challenge-intro">
+        <p class="eyebrow">Challenge</p>
+        <h2 class="email-section-title serif">Turning CRM into a scalable growth channel</h2>
+        <p>
+          Odicci had strong CRM data and a growing SEO content library. I wanted to create a more proactive way to bring relevant content to high-potential B2B contacts, rather than relying solely on organic discovery.
+        </p>
+      </div>
+
+      <div class="email-challenge-list" aria-label="Email automation challenge pain points">
+        {emailChallengePoints.map((point, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <p>{point}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="email-challenge-closing">
+        So I built a repeatable n8n and HubSpot workflow to turn existing content into segmented lifecycle email campaigns, with AI support and human review built into the process.
+      </p>
+    </section>
+  )}
+
+  {isOdicciEmailProject && (
+    <section class="email-case-section email-system-section site-shell">
+      <div class="email-challenge-intro">
+        <p class="eyebrow">System Design</p>
+        <h2 class="email-section-title serif">How I turned content into segmented email campaigns</h2>
+        <p>
+          I designed the workflow to connect content selection, CRM segmentation, AI-assisted campaign production, human review, and HubSpot execution into one repeatable lifecycle marketing process.
+        </p>
+      </div>
+
+      <div class="email-workflow-image-panel" aria-label="Email Automation Workflow diagram">
+        <img
+          src="/images/projects/odicci-email-automation/odicci-email-automation-workflow.png"
+          alt="Email automation workflow showing how content, CRM segments, AI-assisted campaign assets, human review, HubSpot execution, and performance review connect."
+        />
+      </div>
+
+      <p class="email-system-support">
+        The workflow did not send emails automatically. It generated campaign-ready assets that I reviewed, edited, and uploaded into HubSpot manually.
+      </p>
+
+      <div class="email-segmentation-block email-segmentation-block-simple">
+        <div class="email-segmentation-copy">
+          <p class="eyebrow">CRM Segmentation Logic</p>
+          <h3>How I matched CRM contacts to buyer context</h3>
+          <p>
+            I used CRM data, job title signals, and industry context to group contacts into commercially meaningful segments, so each email could match a clearer buyer situation instead of feeling like a generic newsletter.
+          </p>
+        </div>
+      </div>
+
+      <div class="email-segmentation-tabs" data-email-segmentation-tabs>
+        <div class="email-segmentation-tablist" role="tablist" aria-label="Email segmentation output groups">
+          {emailSegmentationGroups.map((group, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`email-segment-panel-${group.id}`}
+              id={`email-segment-tab-${group.id}`}
+              data-email-segment-tab={group.id}
+              data-active={index === 0 ? "true" : "false"}
+            >
+              {group.label}
+            </button>
+          ))}
+        </div>
+
+        {emailSegmentationGroups.map((group, groupIndex) => (
+          <div
+            class="email-segment-panel"
+            id={`email-segment-panel-${group.id}`}
+            role="tabpanel"
+            aria-labelledby={`email-segment-tab-${group.id}`}
+            data-email-segment-panel={group.id}
+            hidden={groupIndex !== 0}
+          >
+            <div class="email-segment-grid" aria-label={`Email automation segments ${group.label}`}>
+              {group.segments.map((segment, index) => (
+                <article>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{segment.title}</h3>
+                  <p><strong>Focus:</strong> {segment.focus}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <script is:inline>
+        (() => {
+          const roots = document.querySelectorAll("[data-email-segmentation-tabs]");
+
+          roots.forEach((root) => {
+            const tabs = Array.from(root.querySelectorAll("[data-email-segment-tab]"));
+            const panels = Array.from(root.querySelectorAll("[data-email-segment-panel]"));
+
+            const setActiveTab = (targetId) => {
+              tabs.forEach((tab) => {
+                const isActive = tab.getAttribute("data-email-segment-tab") === targetId;
+                tab.dataset.active = String(isActive);
+                tab.setAttribute("aria-selected", String(isActive));
+              });
+
+              panels.forEach((panel) => {
+                const isActive = panel.getAttribute("data-email-segment-panel") === targetId;
+                panel.hidden = !isActive;
+              });
+            };
+
+            tabs.forEach((tab) => {
+              tab.addEventListener("click", () => {
+                const targetId = tab.getAttribute("data-email-segment-tab");
+                if (targetId) setActiveTab(targetId);
+              });
+            });
+          });
+        })();
+      </script>
+    </section>
+  )}
+
+  {isOdicciEmailProject && (
+    <section class="email-case-section email-output-section site-shell">
+      <div class="email-challenge-intro">
+        <p class="eyebrow">Execution Output</p>
+        <h2 class="email-section-title serif">From blog article to campaign-ready email</h2>
+        <p>
+          To show how the workflow worked in practice, I used a CLV blog article as the source asset and turned it into a segmented lifecycle email campaign with a clear audience, message angle, CTA hierarchy, banner asset, and HubSpot-ready structure.
+        </p>
+      </div>
+
+      <div class="email-output-grid" aria-label="Blog article to lifecycle email transformation">
+        <article class="email-output-step email-output-source">
+          <span class="email-output-step-number">01</span>
+          <h3>Source content</h3>
+          <p>Selected a CLV article with strong relevance to CRM, loyalty, and ecommerce audiences.</p>
+
+          <a class="email-source-card" href="https://odicci.com/blog/how-to-increase-customer-lifetime-value/" target="_blank" rel="noreferrer">
+            <span>Source article</span>
+            <strong>How to Increase Customer Lifetime Value in Ecommerce</strong>
+            <small>Relevant themes: CLV, loyalty, repeat engagement, product discovery</small>
+          </a>
+        </article>
+
+        <article class="email-output-step email-output-brief">
+          <span class="email-output-step-number">02</span>
+          <h3>Campaign brief</h3>
+          <p>Defined the target segment, buyer pain point, message angle, and CTA structure before turning the article into an email.</p>
+
+          <div class="email-brief-card" aria-label="Mini campaign brief">
+            {emailCampaignBriefFields.map((field) => (
+              <div>
+                <span>{field.label}</span>
+                <strong>{field.value}</strong>
+              </div>
+            ))}
+          </div>
+        </article>
+
+        <article class="email-output-step email-output-email">
+          <span class="email-output-step-number">03</span>
+          <h3>Email output</h3>
+          <p>Produced a HubSpot-ready email with a banner, problem-led copy, primary content CTA, and secondary conversion paths.</p>
+
+          <div class="email-preview-frame">
+            <img
+              src="/images/projects/odicci-email-automation/odicci-marketing-email-example.png"
+              alt="Final lifecycle email example created from a CLV blog article"
+              loading="lazy"
+            />
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
+
+  {isOdicciEmailProject && (
+    <section class="email-case-section site-shell">
+      <p class="eyebrow">Proof</p>
+      <h2 class="email-section-title email-proof-title serif">What this project proves</h2>
+      <div class="email-proof-grid">
+        {emailProofCards.map((item, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {!isOdicciEmailProject && (
+    <section class="section-rule site-shell grid gap-10 py-14 lg:grid-cols-[0.75fr_1.25fr]">
+      <aside class="space-y-6">
+        <div>
+          <p class="text-xs font-black uppercase text-[color:var(--muted)]">Company</p>
+          <p class="mt-2 font-bold">{project.company}</p>
+        </div>
+        <div>
+          <p class="text-xs font-black uppercase text-[color:var(--muted)]">Role</p>
+          <p class="mt-2 font-bold">{project.role}</p>
+        </div>
+        <div>
+          <p class="text-xs font-black uppercase text-[color:var(--muted)]">Timeline</p>
+          <p class="mt-2 font-bold">{project.timeline}</p>
+        </div>
+        <div>
+          <p class="text-xs font-black uppercase text-[color:var(--muted)]">Tools</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            {project.tools.map((tool) => <span class="rounded-full border border-[color:var(--line)] bg-white px-3 py-1 text-xs font-bold">{tool}</span>)}
+          </div>
+        </div>
+        <a class="button-secondary" href={project.sourcePdf}>View source PDF</a>
+      </aside>
+
+      <div class="space-y-10">
+        <article>
+          <p class="eyebrow">Overview</p>
+          <h2 class="serif mt-3 text-3xl font-bold">The project in one paragraph</h2>
+          <p class="mt-4 text-lg leading-8 text-[color:var(--muted)]">{project.summary}</p>
+        </article>
+
+        <article>
+          <p class="eyebrow">Challenge</p>
+          <h2 class="serif mt-3 text-3xl font-bold">The problem I needed to solve</h2>
+          <p class="mt-4 text-lg leading-8 text-[color:var(--muted)]">{project.challenge}</p>
+        </article>
+
+        <article>
+          <p class="eyebrow">Strategy</p>
+          <h2 class="serif mt-3 text-3xl font-bold">How I approached it</h2>
+          <div class="mt-5 grid gap-3">
+            {project.strategy.map((item) => (
+              <div class="rounded-lg border border-[color:var(--line)] bg-white p-5 text-base leading-7 text-[color:var(--muted)]">{item}</div>
+            ))}
+          </div>
+        </article>
+
+        <article>
+          <p class="eyebrow">Execution</p>
+          <h2 class="serif mt-3 text-3xl font-bold">What I owned and shipped</h2>
+          <div class="mt-5 grid gap-3">
+            {project.execution.map((item) => (
+              <div class="rounded-lg border border-[color:var(--line)] bg-white p-5 text-base leading-7 text-[color:var(--muted)]">{item}</div>
+            ))}
+          </div>
+        </article>
+
+        <article>
+          <p class="eyebrow">Results</p>
+          <h2 class="serif mt-3 text-3xl font-bold">Evidence and impact</h2>
+          <ul class="mt-5 space-y-3">
+            {project.results.map((item) => (
+              <li class="rounded-lg border border-[color:var(--line)] bg-white p-5 text-base leading-7 text-[color:var(--muted)]">{item}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article>
+          <p class="eyebrow">Reflection</p>
+          <h2 class="serif mt-3 text-3xl font-bold">What this project proves</h2>
+          <p class="mt-4 text-lg leading-8 text-[color:var(--muted)]">{project.reflection}</p>
+        </article>
+      </div>
+    </section>
+  )}
+
+  <section class="section-rule site-shell py-14">
+    <div class="grid gap-6 rounded-lg border border-[color:var(--line)] bg-white p-7 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <p class="eyebrow">{isOdicciEmailProject ? "Back to first project" : "Next project"}</p>
+        <h2 class="serif mt-3 text-3xl font-bold">
+          {isOdicciEmailProject ? "Odicci SEO Content Engine" : nextProject.shortTitle}
+        </h2>
+      </div>
+      <a class="button-primary" href={`/projects/${isOdicciEmailProject ? emailNextProject.slug : nextProject.slug}`}>
+        {isOdicciEmailProject ? "Read SEO case study →" : "Read next case study ->"}
+      </a>
+    </div>
+  </section>
+    </>
+  )}
+</Layout>

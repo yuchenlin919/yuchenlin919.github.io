@@ -1,0 +1,8 @@
+---
+const { value, label } = Astro.props;
+---
+
+<div class="metric-card">
+  <div class="serif text-3xl font-bold leading-none text-[color:var(--ink)] md:text-4xl">{value}</div>
+  <p class="mt-3 text-sm font-semibold leading-snug text-[color:var(--muted)]">{label}</p>
+</div>

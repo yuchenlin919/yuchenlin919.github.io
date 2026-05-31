@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.DS_Store
+
+# Local-only source assets copied into public/ for the deployed site
+/source-assets/
+/source-pdfs/
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp

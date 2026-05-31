@@ -1,0 +1,93 @@
+---
+import type { Project } from "../data/portfolio";
+
+const { project, index } = Astro.props as { project: Project; index: number };
+
+const projectCards: Record<string, { category: string; title: string; description: string; metrics: { value: string; label: string }[] }> = {
+  "odicci-seo-content-engine": {
+    category: "Acquisition / SEO Content System",
+    title: "Search-Led Content Engine",
+    description:
+      "Built a structured B2B SaaS SEO system from scratch, turning search intent into scalable organic acquisition.",
+    metrics: [
+      { value: "63", label: "SEO articles" },
+      { value: "+474%", label: "clicks YoY" },
+      { value: "39.3 → 11.8", label: "avg position" }
+    ]
+  },
+  "odicci-website-journey-rebuild": {
+    category: "Conversion / Website Journey",
+    title: "Website Journey Rebuild",
+    description:
+      "Identified the gap between growing SEO traffic and a fragmented website journey, then rebuilt the whole site to improve exploration and demo intent.",
+    metrics: [
+      { value: "1.67 → 2.81", label: "views per active user" },
+      { value: "2x", label: "valid demo submissions YoY" },
+      { value: "20+", label: "new pages" }
+    ]
+  },
+  "odicci-email-repurposing-system": {
+    category: "Nurture / CRM Automation",
+    title: "Email Marketing Automation",
+    description:
+      "Turned SEO content and CRM data into segmented HubSpot campaigns, helping re-engage B2B audiences with more relevant nurture journeys.",
+    metrics: [
+      { value: "51.16%", label: "open rate" },
+      { value: "27.27%", label: "CTR" },
+      { value: "Lifecycle", label: "automation workflow" }
+    ]
+  },
+  "vinito-shopify-seo-foundation": {
+    category: "Ecommerce SEO / Shopify",
+    title: "Vinito Shopify SEO",
+    description:
+      "Built the SEO foundation for a new Shopify-based canned wine brand, using consumer education to turn unfamiliar products into discoverable ecommerce journeys.",
+    metrics: [
+      { value: "53", label: "SEO articles" },
+      { value: "30+", label: "product pages optimised" },
+      { value: "1,361", label: "ranking keywords" }
+    ]
+  }
+};
+
+const card = projectCards[project.slug] ?? {
+  category: project.eyebrow,
+  title: project.shortTitle,
+  description: project.summary,
+  metrics: project.metrics.slice(0, 3)
+};
+
+const projectNumber = String(index + 1).padStart(2, "0");
+---
+
+<a class="project-index-row group" href={`/projects/${project.slug}`} aria-label={`Read case study: ${project.shortTitle}`}>
+  <article class="project-index-content">
+    <div class="project-index-heading">
+      <span class="project-index-number">{projectNumber}</span>
+      <div>
+        <p class="project-card-category">{card.category}</p>
+        <h3 class="serif mt-3 text-2xl font-bold leading-tight text-balance text-[color:var(--ink)] md:text-3xl">
+          {card.title}
+        </h3>
+      </div>
+    </div>
+
+    <p class="project-index-description">
+      {card.description}
+    </p>
+
+    <div class="project-index-proof">
+      <div class="project-index-metrics" aria-label={`${project.shortTitle} key metrics`}>
+        {card.metrics.map((metric) => (
+          <span class="project-proof-block">
+            <strong class="project-proof-value">{metric.value}</strong>
+            <span class="project-proof-label">{metric.label}</span>
+          </span>
+        ))}
+      </div>
+      <span class="project-card-cta">
+        Read case study <span class="project-card-arrow" aria-hidden="true">→</span>
+      </span>
+    </div>
+  </article>
+</a>

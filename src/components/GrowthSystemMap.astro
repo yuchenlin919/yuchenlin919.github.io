@@ -1,0 +1,46 @@
+---
+import { aiWorkflowLayer, growthSystem } from "../data/portfolio";
+---
+
+<section id="system" class="section-rule site-shell py-16 md:py-20">
+  <div class="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
+    <div class="scroll-reveal">
+      <p class="eyebrow">Growth System Map</p>
+      <h2 class="serif mt-4 text-4xl font-bold leading-tight text-balance md:text-5xl">
+        I connect the funnel instead of treating channels as isolated work.
+      </h2>
+      <p class="mt-5 text-lg leading-8 text-[color:var(--muted)]">
+        Search intent brings the right audience in. Website journeys move them closer to action. Lifecycle marketing keeps them engaged. Analytics shows what to improve. AI workflows help me execute faster and smarter.
+      </p>
+    </div>
+
+    <div class="scroll-reveal rounded-lg border border-[color:var(--line)] bg-white p-4 shadow-[0_24px_80px_rgba(16,16,20,0.06)] md:p-5">
+      <div class="grid gap-3 lg:grid-cols-5">
+        {growthSystem.map((step, index) => (
+          <article class="system-step group relative min-h-40 rounded-md border border-[color:var(--line)] bg-[color:var(--paper)] p-4 transition duration-200 hover:-translate-y-1 hover:border-[rgba(37,95,219,0.45)] hover:bg-white">
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--ink)] text-xs font-black text-white">{index + 1}</span>
+              <span class="text-sm font-black text-[color:var(--accent)]">{index < growthSystem.length - 1 ? "->" : "loop"}</span>
+            </div>
+            <h3 class="mt-5 text-base font-black leading-tight">{step.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-[color:var(--muted)]">{step.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-4 rounded-md border border-dashed border-[rgba(37,95,219,0.45)] bg-[rgba(37,95,219,0.06)] p-4">
+        <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-xs font-black uppercase text-[color:var(--accent)]">AI workflow layer</p>
+            <p class="mt-1 text-sm font-bold text-[color:var(--ink)]">A practical execution layer across research, build, automation, and iteration.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {aiWorkflowLayer.map((item) => (
+              <span class="rounded-full border border-[rgba(37,95,219,0.25)] bg-white px-3 py-1 text-xs font-bold text-[color:var(--accent-dark)]">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
